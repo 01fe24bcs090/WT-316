@@ -1,0 +1,88 @@
+/* ============================================================
+   App.css — Root Layout & App-Level Styles
+   ============================================================ */
+
+/* ── App Shell ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Main Content Area ── */
+.app__content {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 100px 24px 40px; /* top padding accounts for sticky navbar */
+}
+
+/* ── Active Page Container ── */
+.app__page {
+  animation: fadeInUp 0.4s ease;
+}
+
+/* ── No-User Banner ── */
+.app__no-user-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  margin-bottom: 28px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--accent-amber);
+  font-size: 0.95rem;
+  animation: fadeInUp 0.5s ease;
+}
+
+.app__no-user-icon {
+  font-size: 1.5rem;
+}
+
+.app__no-user-banner p {
+  margin: 0;
+}
+
+/* "Go to Setup" inline link-button */
+.app__setup-link {
+  background: none;
+  border: none;
+  color: var(--prime-blue);
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: inherit;
+  padding: 0;
+}
+
+.app__setup-link:hover {
+  color: var(--prime-blue-light);
+}
+
+/* ── Footer ── */
+.app__footer {
+  text-align: center;
+  padding: 32px 24px 24px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.app__footer p {
+  margin: 4px 0;
+}
+
+.app__footer-sub {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .app__content {
+    padding: 90px 16px 32px;
+  }
+}

@@ -1,0 +1,620 @@
+/* ============================================================
+   SubscriptionPlans.css — Plan Cards & Subscriptions Styles
+   ============================================================
+   Sections:
+     1. Page Header
+     2. Plan Cards Grid
+     3. Individual Plan Card (with accent variants)
+     4. Active Subscriptions Grid
+     5. Individual Subscription Card (active / expired)
+     6. Responsive Breakpoints
+   ============================================================ */
+
+/* ──────────────────────────────────────────────
+   1. PAGE HEADER
+   ────────────────────────────────────────────── */
+.plans__header {
+  margin-bottom: 40px;
+  animation: fadeInUp 0.4s ease;
+}
+
+.plans__title {
+  font-size: 2rem;
+  font-weight: 800;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.plans__subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+}
+
+/* Toast reuse (same as UserSetup) */
+.plans .toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: fadeInUp 0.3s ease;
+}
+
+.plans .toast--success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--success-light);
+}
+
+.plans .toast--error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: var(--error-light);
+}
+
+.plans .toast__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.plans .toast--success .toast__icon {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.plans .toast--error .toast__icon {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* ──────────────────────────────────────────────
+   2. PLAN CARDS GRID
+   ────────────────────────────────────────────── */
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+/* ──────────────────────────────────────────────
+   3. PLAN CARD — Glassmorphism with Gradient Border
+   ────────────────────────────────────────────── */
+.plan-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.35s ease;
+  animation: scaleIn 0.5s ease backwards;
+  overflow: hidden;
+}
+
+/* Subtle gradient overlay at top */
+.plan-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  opacity: 0.8;
+  transition: opacity var(--transition-base);
+}
+
+/* Hover: scale up + glow */
+.plan-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Selected: bright border glow */
+.plan-card--selected {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Accent Variants ── */
+
+/* BLUE (Mini) */
+.plan-card--blue::before {
+  background: var(--gradient-prime);
+}
+
+.plan-card--blue:hover,
+.plan-card--blue.plan-card--selected {
+  box-shadow: 0 0 30px rgba(0, 168, 225, 0.15),
+              0 8px 32px rgba(0, 0, 0, 0.4);
+  border-color: rgba(0, 168, 225, 0.3);
+}
+
+.plan-card--blue .plan-card__name {
+  color: var(--prime-blue);
+}
+
+.plan-card--blue .plan-card__check {
+  color: var(--prime-blue);
+}
+
+/* PURPLE (Family) */
+.plan-card--purple::before {
+  background: var(--gradient-purple);
+}
+
+.plan-card--purple:hover,
+.plan-card--purple.plan-card--selected {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15),
+              0 8px 32px rgba(0, 0, 0, 0.4);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.plan-card--purple .plan-card__name {
+  color: var(--accent-purple);
+}
+
+.plan-card--purple .plan-card__check {
+  color: var(--accent-violet);
+}
+
+/* GOLD (Ultra) */
+.plan-card--gold::before {
+  background: var(--gradient-gold);
+}
+
+.plan-card--gold:hover,
+.plan-card--gold.plan-card--selected {
+  box-shadow: 0 0 30px rgba(245, 158, 11, 0.15),
+              0 8px 32px rgba(0, 0, 0, 0.4);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.plan-card--gold .plan-card__name {
+  color: var(--accent-gold);
+}
+
+.plan-card--gold .plan-card__check {
+  color: var(--accent-amber);
+}
+
+/* ── "BEST VALUE" Badge ── */
+.plan-card__badge {
+  position: absolute;
+  top: 16px;
+  right: -32px;
+  transform: rotate(45deg);
+  background: var(--gradient-gold);
+  color: #000;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 40px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+/* ── Plan Name ── */
+.plan-card__name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+
+/* ── Price ── */
+.plan-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.plan-card__currency {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.plan-card__amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.plan-card__period {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Quick Stats Row ── */
+.plan-card__stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.plan-card__stat {
+  padding: 3px 10px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  font-weight: 500;
+}
+
+.plan-card__stat-divider {
+  color: var(--text-muted);
+  opacity: 0.4;
+}
+
+/* ── Divider ── */
+.plan-card__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+  margin-bottom: 20px;
+}
+
+/* ── Features List ── */
+.plan-card__features {
+  list-style: none;
+  width: 100%;
+  margin-bottom: 24px;
+  flex: 1; /* Push button to bottom */
+}
+
+.plan-card__feature {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  text-align: left;
+}
+
+.plan-card__check {
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── Subscribe Button ── */
+.plan-card__btn {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Blue button (Mini) */
+.plan-card__btn--blue {
+  background: var(--gradient-prime);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 168, 225, 0.25);
+}
+
+.plan-card__btn--blue:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0, 168, 225, 0.4);
+}
+
+/* Purple button (Family) */
+.plan-card__btn--purple {
+  background: var(--gradient-purple);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.25);
+}
+
+.plan-card__btn--purple:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(139, 92, 246, 0.4);
+}
+
+/* Gold button (Ultra) */
+.plan-card__btn--gold {
+  background: var(--gradient-gold);
+  color: #000;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.25);
+}
+
+.plan-card__btn--gold:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.4);
+}
+
+.plan-card__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ── Spinner (reuse) ── */
+.plans .spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.plans .spinner--lg {
+  width: 28px;
+  height: 28px;
+  border-width: 3px;
+  border-color: rgba(0, 168, 225, 0.2);
+  border-top-color: var(--prime-blue);
+}
+
+/* ──────────────────────────────────────────────
+   4. ACTIVE SUBSCRIPTIONS SECTION
+   ────────────────────────────────────────────── */
+.plans__subscriptions {
+  margin-top: 20px;
+  animation: fadeInUp 0.5s ease;
+}
+
+.plans__section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plans__section-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  background: rgba(0, 168, 225, 0.15);
+  color: var(--prime-blue);
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Loading & Empty */
+.plans__loading,
+.plans__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 48px 20px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  text-align: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Subscriptions grid */
+.subs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* ──────────────────────────────────────────────
+   5. INDIVIDUAL SUBSCRIPTION CARD
+   ────────────────────────────────────────────── */
+.sub-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition-base);
+  animation: scaleIn 0.4s ease backwards;
+}
+
+.sub-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Active Card: green left border ── */
+.sub-card--active {
+  border-left: 3px solid var(--success);
+}
+
+.sub-card--active:hover {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.1),
+              var(--shadow-md);
+}
+
+/* ── Expired Card: red left border + tinted bg ── */
+.sub-card--expired {
+  border-left: 3px solid var(--error);
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.sub-card--expired:hover {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.1),
+              var(--shadow-md);
+}
+
+/* ── Status Badge ── */
+.sub-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 14px;
+}
+
+.sub-card__status--active {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--success-light);
+}
+
+.sub-card__status--expired {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--error-light);
+}
+
+/* Colored dot inside status */
+.sub-card__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: softPulse 2s ease-in-out infinite;
+}
+
+.sub-card__status--active .sub-card__status-dot {
+  background: var(--success);
+}
+
+.sub-card__status--expired .sub-card__status-dot {
+  background: var(--error);
+}
+
+/* Plan name */
+.sub-card__plan {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+/* Dates row */
+.sub-card__dates {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.sub-card__date {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sub-card__date-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sub-card__date-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Watchlist count */
+.sub-card__watchlist {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 8px 14px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-sm);
+  margin-bottom: 14px;
+}
+
+/* Renew Button */
+.btn--renew {
+  width: 100%;
+  padding: 10px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--error-light);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-base);
+}
+
+.btn--renew:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(239, 68, 68, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn--renew:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ──────────────────────────────────────────────
+   6. RESPONSIVE
+   ────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .plans__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .plans__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .plans__title {
+    font-size: 1.5rem;
+  }
+
+  .plan-card__amount {
+    font-size: 2.2rem;
+  }
+
+  .subs-grid {
+    grid-template-columns: 1fr;
+  }
+}

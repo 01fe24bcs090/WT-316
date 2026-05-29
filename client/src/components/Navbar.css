@@ -1,0 +1,213 @@
+/* ============================================================
+   Navbar.css — Glassmorphism Navigation Bar Styles
+   ============================================================ */
+
+/* ── Navbar Container: sticky + glass effect ── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Inner container: flex layout */
+.navbar__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ── Brand / Logo ── */
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Play-button icon */
+.navbar__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--gradient-prime);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* Logo text */
+.navbar__logo-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text-primary);
+  text-transform: lowercase;
+}
+
+/* "video" accent word with gradient */
+.navbar__logo-accent {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Tab Buttons ── */
+.navbar__tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.navbar__tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-base);
+}
+
+.navbar__tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Active tab */
+.navbar__tab--active {
+  color: var(--prime-blue);
+}
+
+/* Tab icon emoji */
+.navbar__tab-icon {
+  font-size: 1rem;
+}
+
+/* Glowing underline indicator */
+.navbar__tab-indicator {
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 2px;
+  background: var(--gradient-prime);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px rgba(0, 168, 225, 0.6),
+              0 0 16px rgba(0, 168, 225, 0.3);
+  animation: indicatorGlow 2s ease-in-out infinite;
+}
+
+@keyframes indicatorGlow {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(0, 168, 225, 0.6),
+                0 0 16px rgba(0, 168, 225, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(0, 168, 225, 0.8),
+                0 0 24px rgba(0, 168, 225, 0.5);
+  }
+}
+
+/* ── User Badge ── */
+.navbar__user {
+  flex-shrink: 0;
+}
+
+.navbar__user-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+}
+
+/* Avatar circle with first letter */
+.navbar__user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gradient-prime);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.navbar__user-name {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Guest label */
+.navbar__user-guest {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .navbar__inner {
+    padding: 0 12px;
+    gap: 12px;
+  }
+
+  .navbar__brand {
+    gap: 6px;
+  }
+
+  .navbar__logo-text {
+    font-size: 1rem;
+  }
+
+  .navbar__tab {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .navbar__tab-label {
+    display: none;
+  }
+
+  .navbar__tab-icon {
+    font-size: 1.2rem;
+  }
+
+  .navbar__user-name {
+    display: none;
+  }
+}
